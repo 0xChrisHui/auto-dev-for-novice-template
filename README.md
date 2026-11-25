@@ -1,13 +1,40 @@
-> 由 [auto-dev-for-novice](https://github.com/0xChrisHui/auto-dev-for-novice) 自动生成，请勿直接修改。
+由 auto-dev-for-novice 自动生成，请勿直接修改
 
-# auto-dev-for-novice-template
+# 新项目模板
 
-[auto-dev-for-novice](https://github.com/0xChrisHui/auto-dev-for-novice) 的项目模板。点击 **Use this template**，或用 `gh repo create <项目名> --template auto-dev-for-novice-template` 生成新项目。
+这是 `auto-dev-for-novice` 的新项目模板。它由源仓库的 `template/` 目录自动同步而来，**只改源仓库里的 `template/`，不要直接改本仓库**。
 
-**当前状态：尚未发布第一个版本。** 模板内容要等第一个项目跑通、冒烟通过后，才会从源头仓库的 `template/` 目录同步到这里。在那之前，这个仓库只有这份说明。
+## 里面有什么
 
-## 说明
+| 位置 | 内容 |
+|---|---|
+| `.gitignore` | 忽略 `.env*`（保留 `.env.example`）、`*.local`、依赖、构建产物、本机工具状态 |
+| `docs/workflow-manual.md` | 瘦身版手册：行动清单、阶段视图、正文 §0～§4、§7、附录 B |
+| `docs/field-notes.md` | 实测记录的空骨架；手册里所有"记进 `docs/field-notes.md`"都指向它 |
+| `docs/requirements.md` | 粘贴你需求原话的地方（别写隐私） |
+| `docs/intake-checklist.*` | 接入清单的机器可读格式：说明、JSON Schema、样例 |
+| `docs/fix-entry.md` | 验收后"说一句问题就返修"的入口说明（不是提示词） |
+| `prompts/` | 手册里的 14 条提示词，加 4 条自拟提示词，见 `prompts/README.md` |
 
-- 模板只提供每个新项目共用的起点（提示词、工作流图、脚本、CI 文件）。需求、计划、密钥、业务代码都是每个项目自己的。
-- 模板里**永远不放**任何令牌、密钥或个人信息。
-- 本仓库只接受来自源头仓库的同步。要改模板，请到源头仓库改 `template/`。
+## 怎么用
+
+用 GitHub 的模板功能建新项目（把尖括号里的内容换成你自己的）：
+
+```
+gh repo create <新项目名> --template <模板仓库所有者>/auto-dev-for-novice-template --private --clone
+```
+
+先读 `docs/workflow-manual.md` 的行动清单，再把需求原话粘进 `docs/requirements.md`，从 C1 开始。
+
+## 哪些目录由首个项目冒烟通过后补入
+
+下面这些目前只有占位（`.gitkeep`），要等首个项目跑通并冻结后才补入真实内容，在此之前不要当作已经有：
+
+- `.ai/cezar/workflows/`：四张工作流图
+- `.ai/bin/`：检查与提交脚本（含 `setup-worktree.sh`）
+- `.ai/prompts/`：审查提示词、`must-human.md`
+- `.github/workflows/` 和 `.github/protected-paths.txt`：受保护路径与 CI 工作流
+
+## 不在这里的
+
+体检脚本等本机工具不在模板里，它们放在源仓库的 `tools/`，不会被复制进任何项目。模板里不含任何令牌、登录态或个人信息。
