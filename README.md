@@ -10,6 +10,7 @@
 |---|---|
 | `.gitignore` | 忽略 `.env*`（保留 `.env.example`）、`*.local`、依赖、构建产物、本机工具状态 |
 | `docs/workflow-manual.md` | 瘦身版手册：行动清单、阶段视图、正文 §0～§4、§7、附录 B |
+| `docs/design-references/` | 随模板提供 Apple 设计分析、Ant Design 官方规范和来源说明，按页面类型读取 |
 | `docs/field-notes.md` | 实测记录的空骨架；手册里所有"记进 `docs/field-notes.md`"都指向它 |
 | `docs/requirements.md` | 粘贴你需求原话的地方（别写隐私） |
 | `docs/intake-checklist.*` | 接入清单的机器可读格式：说明、JSON Schema、样例 |

@@ -1412,6 +1412,8 @@ D3 的 AI 把 `.ai/bin/submit-modules.sh` 配成以 `agent` 运行的 systemd �
 
 由板块 0（地基）直接放到仓库根目录。用可读的基础页面及示例或实际内容支持开发期验收，后续可在 G1 调整视觉。默认按 Tailwind + `shadcn/ui` 写法，换组件库时使用对应语义 token 与组件名。
 
+模板已附 [完整设计参考](design-references/README.md)。板块 0 按页面类型读取对应原文，把适合项目的字号、间距、组件状态和移动端布局写入项目规范或主题变量。后续前端任务通过根目录 `DESIGN.md` 找到对应参考。
+
 ```markdown
 # 基础视觉规范
 
@@ -1431,8 +1433,9 @@ D3 的 AI 把 `.ai/bin/submit-modules.sh` 配成以 `agent` 运行的 systemd �
 - Do NOT add gradients, decorative backgrounds, custom shadows, or custom animations.
 
 ## 4. 首页与后台
-- 公开内容页参考 Apple 的大图、字号层级与留白。首页显示项目标题和一个主要入口，适合用图时配一张贴合主题的大图。图文列表按内容组织，手机优先单列。
-- 简单后台把待办、必要详情和主要操作放在一个工作页。多模块、多步表单或复杂权限场景可参考 Ant Design Pro 的导航、列表、表单和状态布局，沿用项目的设计变量。
+- 公开内容页读 `docs/design-references/apple/DESIGN.md`，参考大图、字号层级与留白。首页显示项目标题和一个主要入口，适合用图时配一张贴合主题的大图。图文列表按内容组织，手机优先单列。
+- 后台页读 `docs/design-references/ant-design/DESIGN.md`，参考组件及状态。简单后台在一个工作页放待办、必要详情和主要操作。多模块、多步表单或复杂权限场景可参考 Ant Design Pro 的导航和页面布局，沿用项目的设计变量。
+- 以本项目的 `DESIGN.md`、`globals.css` 和组件库约定为准。把适用的参考规则映射为项目语义变量和现有组件。
 - 有合适素材时优先用现有图片。缺首页主图时使用 `prompts/P-hero-image.md`。先生成一张，其他样图按验收页面补。用桌面和手机打开核心页面，确认主操作、图片裁切、空态和错误反馈。
 ```
 
